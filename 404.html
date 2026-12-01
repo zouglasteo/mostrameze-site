@@ -2,7 +2,13 @@
 <html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mostra Meze Tavern</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="3; url=/">
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0e6b67;color:#f3fbf9;font:16px/1.5 system-ui,sans-serif;text-align:center;padding:24px}a{color:#fff}</style></head>
-<body><div><p style="font-size:1.4rem;letter-spacing:.2em;margin:0 0 8px">MOSTRA</p><p>Η σελίδα που ψάχνετε δεν υπάρχει πια.<br>The page you are looking for has moved.</p><p><a href="/">Αρχική σελίδα / Home</a></p></div><!-- Vercel Web Analytics: no cookies, counts visits, pages and where visitors come from -->
+<body><div><p style="font-size:1.4rem;letter-spacing:.2em;margin:0 0 8px">MOSTRA</p><p>Η σελίδα που ψάχνετε δεν υπάρχει πια.<br>The page you are looking for has moved.</p><p><a href="/">Αρχική σελίδα / Home</a></p></div><script>/* remember where this visit came from (first page of the visit), sent with an online booking */
+(function(){try{var K='mostra-src';if(sessionStorage.getItem(K))return;var q=new URLSearchParams(location.search),s=q.get('from')||q.get('utm_source')||'';
+if(!s){var h='';try{h=new URL(document.referrer).hostname.replace(/^(www|m|l|lm)\./,'')}catch(e){}
+if(h&&h===location.hostname.replace(/^www\./,''))return;
+s=!h?(/^\/menu/.test(location.pathname)?'qr-menu':'direct'):/(^|\.)google\./.test(h)?'google':/instagram/.test(h)?'instagram':/facebook|fb\.com/.test(h)?'facebook':/tripadvisor/.test(h)?'tripadvisor':/bing\./.test(h)?'bing':h}
+sessionStorage.setItem(K,String(s).toLowerCase().slice(0,40))}catch(e){}})();</script>
+<!-- Vercel Web Analytics: no cookies, counts visits, pages and where visitors come from -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body></html>

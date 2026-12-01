@@ -490,6 +490,12 @@ footer .wrap{padding-block:30px;display:flex;justify-content:space-between;gap:1
   }
 })();
 </script>
+<script>/* remember where this visit came from (first page of the visit), sent with an online booking */
+(function(){try{var K='mostra-src';if(sessionStorage.getItem(K))return;var q=new URLSearchParams(location.search),s=q.get('from')||q.get('utm_source')||'';
+if(!s){var h='';try{h=new URL(document.referrer).hostname.replace(/^(www|m|l|lm)\./,'')}catch(e){}
+if(h&&h===location.hostname.replace(/^www\./,''))return;
+s=!h?(/^\/menu/.test(location.pathname)?'qr-menu':'direct'):/(^|\.)google\./.test(h)?'google':/instagram/.test(h)?'instagram':/facebook|fb\.com/.test(h)?'facebook':/tripadvisor/.test(h)?'tripadvisor':/bing\./.test(h)?'bing':h}
+sessionStorage.setItem(K,String(s).toLowerCase().slice(0,40))}catch(e){}})();</script>
 <!-- Vercel Web Analytics: no cookies, counts visits, pages and where visitors come from -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>

@@ -318,7 +318,7 @@ $('book').addEventListener('submit',function(e){
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){err(E.email);$('email').focus();return}
   if(!$('consent').checked){err(E.consent);$('consent').focus();return}
   var go=$('go');go.disabled=true;
-  rpc('online_book',{p_date:st.date,p_time:st.time,p_people:st.people,p_name:name,p_phone:phone,p_email:email,p_notes:$('notes').value.trim(),p_lang:lang,p_website:$('website').value}).then(function(r){
+  rpc('online_book',{p_date:st.date,p_time:st.time,p_people:st.people,p_name:name,p_phone:phone,p_email:email,p_notes:$('notes').value.trim(),p_lang:lang,p_website:$('website').value,p_from:(function(){try{return sessionStorage.getItem('mostra-src')||''}catch(e){return ''}})()}).then(function(r){
     if(!r||!r.ok){go.disabled=false;err(E[r&&r.error]||E.rejected);if(r&&r.error==='full'){st.time=null;loadSlots()}return}
     st.last={ref:r.ref,date:st.date,time:st.time,people:st.people,name:name,email:email,mail:null};
     showDone(st.last);
@@ -364,6 +364,12 @@ for(var i=0;i<DAYS_SHOWN;i++){var s=addDays(today,i);if(CLOSED_DOW.indexOf(fromI
 render();loadSlots();fromHash();
 })();
 </script>
+<script>/* remember where this visit came from (first page of the visit), sent with an online booking */
+(function(){try{var K='mostra-src';if(sessionStorage.getItem(K))return;var q=new URLSearchParams(location.search),s=q.get('from')||q.get('utm_source')||'';
+if(!s){var h='';try{h=new URL(document.referrer).hostname.replace(/^(www|m|l|lm)\./,'')}catch(e){}
+if(h&&h===location.hostname.replace(/^www\./,''))return;
+s=!h?(/^\/menu/.test(location.pathname)?'qr-menu':'direct'):/(^|\.)google\./.test(h)?'google':/instagram/.test(h)?'instagram':/facebook|fb\.com/.test(h)?'facebook':/tripadvisor/.test(h)?'tripadvisor':/bing\./.test(h)?'bing':h}
+sessionStorage.setItem(K,String(s).toLowerCase().slice(0,40))}catch(e){}})();</script>
 <!-- Vercel Web Analytics: no cookies, counts visits, pages and where visitors come from -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
